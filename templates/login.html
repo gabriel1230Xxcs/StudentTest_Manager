@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión | StudentTest Manager{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="logo-mark">ST</div>
+  <p class="eyebrow">PANEL ADMINISTRATIVO</p>
+  <h1>Bienvenido</h1>
+  <p class="muted">Inicia sesión para administrar estudiantes.</p>
+  <form method="post" action="{{ url_for('login') }}" id="login-form">
+    <label for="username">Usuario</label>
+    <input id="username" name="username" type="text" maxlength="80" required placeholder="Tu usuario">
+    <label for="password">Contraseña</label>
+    <input id="password" name="password" type="password" required placeholder="Tu contraseña">
+    <button type="submit" id="login-button">Iniciar sesión</button>
+  </form>
+  <p class="hint">Acceso de demostración: admin / Admin123!</p>
+</section>
+{% endblock %}

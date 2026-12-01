@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Inicio | StudentTest Manager{% endblock %}
+{% block content %}
+<section class="welcome">
+  <p class="eyebrow">RESUMEN GENERAL</p>
+  <h1>Panel de control</h1>
+  <p class="muted">Bienvenido, {{ session.get('username') }}. Administra los registros de estudiantes.</p>
+</section>
+<div class="stat-card">
+  <span class="stat-label">Estudiantes registrados</span>
+  <strong id="student-total">{{ total }}</strong>
+  <a href="{{ url_for('students') }}">Ver estudiantes →</a>
+</div>
+<div class="actions-row">
+  <a class="button" href="{{ url_for('create_student') }}">+ Registrar estudiante</a>
+  <a class="button secondary" href="{{ url_for('students') }}">Administrar estudiantes</a>
+</div>
+{% endblock %}

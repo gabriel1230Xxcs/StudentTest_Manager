@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{% if student %}Editar{% else %}Registrar{% endif %} estudiante{% endblock %}
+{% block content %}
+<div class="form-card">
+  <p class="eyebrow">GESTIÓN ACADÉMICA</p>
+  <h1>{% if student %}Editar estudiante{% else %}Registrar estudiante{% endif %}</h1>
+  <p class="muted">Completa los datos solicitados.</p>
+  <form method="post" id="student-form" novalidate>
+    <label for="name">Nombre completo</label>
+    <input id="name" name="name" maxlength="80" required value="{{ student.name if student else '' }}" placeholder="Ej. Ana Pérez">
+    <label for="email">Correo electrónico</label>
+    <input id="email" name="email" type="email" maxlength="120" required value="{{ student.email if student else '' }}" placeholder="ana@correo.com">
+    <label for="age">Edad</label>
+    <input id="age" name="age" type="number" min="16" max="100" required value="{{ student.age if student else '' }}" placeholder="Ej. 21">
+    <div class="actions-row">
+      <button type="submit" id="save-student">Guardar</button>
+      <a class="button secondary" href="{{ url_for('students') }}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
